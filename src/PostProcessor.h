@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Types.h"
+#include <cmath>
 #include <string>
 #include <vector>
 

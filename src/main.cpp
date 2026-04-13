@@ -41,5 +41,7 @@ int main(int argc, char* argv[]) {
     }
 
     std::cout << "计算完成，结果已写入: " << outputPath << std::endl;
+    std::cout << "程序运行结束，按任意键退出..." << std::endl;
+    std::cin.get();
     return 0;
 }

@@ -32,7 +32,12 @@ bool parseInpFile(const std::string& path, Mesh& mesh) {
     std::string line;
     std::string currentSection;
     int nextMaterialId = 1;
-    int currentMaterialId = 0;
+    int currentMaterialId = 1;
+    int defaultMaterialId = 1;
+
+    Material defaultMaterial;
+    defaultMaterial.id = defaultMaterialId;
+    mesh.materials.emplace(defaultMaterialId, defaultMaterial);
 
     while (std::getline(input, line)) {
         line = trim(line);

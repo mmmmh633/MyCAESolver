@@ -1,0 +1,96 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build MyCAESolver",
+            "type": "shell",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-std=c++17",
+                "-o",
+                "${workspaceFolder}\\MyCAESolver.exe",
+                "${workspaceFolder}\\src\\main.cpp",
+                "${workspaceFolder}\\src\\InpParser.cpp",
+                "${workspaceFolder}\\src\\Material.cpp",
+                "${workspaceFolder}\\src\\Element.cpp",
+                "${workspaceFolder}\\src\\Solver.cpp",
+                "${workspaceFolder}\\src\\PostProcessor.cpp",
+                "${workspaceFolder}\\src\\ImageWriter.cpp",
+                "-I",
+                "${workspaceFolder}\\src"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "detail": "编译所有源文件生成 MyCAESolver.exe"
+        },
+        {
+            "label": "run MyCAESolver",
+            "type": "shell",
+            "command": "${workspaceFolder}\\MyCAESolver.exe",
+            "args": [
+                "${workspaceFolder}\\examples\\simple_square.inp",
+                "${workspaceFolder}\\output.bmp"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "build MyCAESolver"
+            ],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "detail": "编译并运行求解器示例"
+        },
+        {
+            "label": "clean",
+            "type": "shell",
+            "command": "Remove-Item",
+            "args": [
+                "-Path",
+                "${workspaceFolder}\\MyCAESolver.exe",
+                "-Force",
+                "-ErrorAction",
+                "SilentlyContinue"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "detail": "删除生成的可执行文件"
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: gcc.exe 生成活动文件",
+            "command": "C:/msys64/ucrt64/bin/gcc.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "C:/msys64/ucrt64/bin"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "调试器生成的任务。"
+        }
+    ]
+}

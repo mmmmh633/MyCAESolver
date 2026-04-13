@@ -21,6 +21,7 @@ enum class ElementType {
 
 struct Element {
     int id = 0;
+    
     ElementType type = ElementType::Unknown;
     std::array<int, 4> nodeIds = {0, 0, 0, 0};
     int materialId = 0;
